@@ -48,6 +48,8 @@ public:
     // Common options
     bool helpRequested() const;
     bool verbose() const;
+    bool limited() const;
+    unsigned debugLevel() const;
     ConnectionType connectionType() const;
     unsigned responseTimeout() const;
 

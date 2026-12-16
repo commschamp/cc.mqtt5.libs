@@ -20,8 +20,10 @@ void ProgramOptions::addCommon()
 {
     po::options_description opts("Common Options");
     opts.add_options()
-        ("help,h", "Display help message")
-        ("verbose,v", "Verbose output")
+        ("help,h", "Display help message.")
+        ("verbose,v", "Verbose output.")
+        ("limited", "Limited output.")
+        ("debug,d",  po::value<unsigned>()->default_value(0), "Debug output level.")
         ("response-timeout,r", po::value<unsigned>()->default_value(0), "Response timeout in ms. 0 means library default.")
     ;
 
@@ -158,6 +160,16 @@ bool ProgramOptions::helpRequested() const
 bool ProgramOptions::verbose() const
 {
     return m_vm.count("verbose") > 0U;
+}
+
+bool ProgramOptions::limited() const
+{
+    return (!verbose()) && m_vm.count("limited") > 0U;
+}
+
+unsigned ProgramOptions::debugLevel() const
+{
+    return m_vm["debug"].as<unsigned>();
 }
 
 ProgramOptions::ConnectionType ProgramOptions::connectionType() const

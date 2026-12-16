@@ -77,6 +77,7 @@ protected:
 
     std::ostream& logError() const;
     std::ostream& logInfo() const;
+    std::ostream& logDebug() const;
 
     void doTerminate(int result = 1);
     void doComplete();

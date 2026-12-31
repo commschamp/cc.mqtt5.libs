@@ -102,10 +102,16 @@ void Sub::messageReceivedImpl(const CC_Mqtt5MessageInfo* info)
 
     if (opts().verbose()) {
         print(*info);
+        return;
     }
-    else {
-        std::cout << info->m_topic << ": " << toString(info->m_data, info->m_dataLen, opts().subBinary()) << std::endl;
+
+    std::cout << info->m_topic << ": ";
+    if (opts().limited()) {
+        std::cout << info->m_dataLen << " bytes" << std::endl;
+        return;
     }
+
+    std::cout << toString(info->m_data, info->m_dataLen, opts().subBinary()) << std::endl;
 }
 
 void Sub::subscribeCompleteInternal(

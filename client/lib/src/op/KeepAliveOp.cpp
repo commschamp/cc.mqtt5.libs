@@ -100,6 +100,7 @@ void KeepAliveOp::handle(DisconnectMsg& msg)
 
 void KeepAliveOp::handle([[maybe_unused]] ProtMessage& msg)
 {
+    m_respTimer.cancel();
     restartRecvTimer();
 }
 

@@ -412,6 +412,11 @@ std::ostream& AppClient::logInfo() const
     return std::cout << "[INFO]: "<< logPrefixImpl();
 }
 
+std::ostream& AppClient::logDebug() const
+{
+    return std::cout << "[DEBUG]: "<< logPrefixImpl();
+}
+
 void AppClient::doTerminate(int result)
 {
     m_result = result;
@@ -765,6 +770,10 @@ unsigned AppClient::cancelNextTickWaitInternal()
 
 void AppClient::sendDataInternal(const unsigned char* buf, unsigned bufLen)
 {
+    if (0 < m_opts.debugLevel()) {
+        logDebug() << "<-- " << toString(buf, bufLen, true) << std::endl;
+    }
+
     assert(m_session);
     m_session->sendData(buf, bufLen);
 }
@@ -780,14 +789,24 @@ bool AppClient::createSession()
     m_session->setDataReportCb(
         [this](const std::uint8_t* buf, std::size_t bufLen) -> unsigned
         {
+            if (0 < m_opts.debugLevel()) {
+                logDebug() << "--> " << toString(buf, static_cast<unsigned>(bufLen), true) << std::endl;
+            }
             assert(m_client);
-            return ::cc_mqtt5_client_process_data(m_client.get(), buf, static_cast<unsigned>(bufLen));
+            auto consumed = ::cc_mqtt5_client_process_data(m_client.get(), buf, static_cast<unsigned>(bufLen));
+
+            if (1 < m_opts.debugLevel()) {
+                logDebug() << "Consumed " << consumed << "/" << bufLen << " bytes." << std::endl;
+            }
+
+            return consumed;
         });
 
     m_session->setNetworkDisconnectedReportCb(
         [this]()
         {
             assert(m_client);
+            logInfo() << "Network disconnected." << std::endl;
             ::cc_mqtt5_client_notify_network_disconnected(m_client.get());
             doTerminate();
         }

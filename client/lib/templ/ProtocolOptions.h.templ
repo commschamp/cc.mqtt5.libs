@@ -61,7 +61,7 @@ public:
 
         struct ConnectFields : public BaseImpl::message::ConnectFields
         {
-            // using Properties = comms::option::EmptyOption;
+            // using Properties = comms::option::app::EmptyOption;
 
             using ClientId =
                 std::tuple<
@@ -71,7 +71,7 @@ public:
 
             //struct WillPropertiesMembers
             //{
-            //    using ActWillProperties = comms::option::EmptyOption;
+            //    using ActWillProperties = comms::option::app::EmptyOption;
             //}; // struct WillPropertiesMembers
 
             struct WillTopicMembers : public BaseImpl::message::ConnectFields::WillTopicMembers
@@ -85,7 +85,7 @@ public:
 
             //struct WillMessageMembers
             //{
-            //    using WillMessage = comms::option::EmptyOption;
+            //    using WillMessage = comms::option::app::EmptyOption;
             //}; // struct WillMessageMembers
 
             struct UserNameMembers : public BaseImpl::message::ConnectFields::UserNameMembers
